@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Varadharajan M — Research Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #f7f4ed;
+      --bg-card: #f1ede3;
+      --ink-primary: #1b2621;
+      --ink-muted: #525c57;
+      --accent-green: #1e3a2f;
+      --accent-gold: #8c734b;
+      --border-subtle: #dcd5c5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: 'Source Serif 4', Georgia, serif;
+      line-height: 1.75;
+      font-size: 17px;
+      padding: 0 24px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 0 96px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 32px;
+      margin-bottom: 48px;
+    }
+
+    .monogram {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      color: var(--accent-green);
+      line-height: 1.25;
+    }
+
+    h1 { font-size: 40px; margin-bottom: 10px; }
+
+    .subtitle {
+      color: var(--ink-muted);
+      font-size: 18px;
+    }
+
+    nav {
+      margin-top: 24px;
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: var(--ink-primary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    nav a:hover {
+      color: var(--accent-gold);
+      border-bottom-color: var(--accent-gold);
+    }
+
+    .section-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    article.featured-note {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 36px;
+      margin-bottom: 56px;
+    }
+
+    .meta {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    article.featured-note h2 {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    article.featured-note p {
+      margin-bottom: 16px;
+    }
+
+    .archive-list {
+      list-style: none;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .archive-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+    }
+
+    .archive-item h3 { font-size: 21px; }
+    .archive-date { font-size: 14px; color: var(--ink-muted); white-space: nowrap; }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 14px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 32px; }
+      article.featured-note { padding: 24px; }
+      .archive-item { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="monogram">Research Monograph &amp; Working Notes</span>
+      <h1>Varadharajan M</h1>
+      <p class="subtitle">
+        Notes on ongoing inquiry, experimental observations, and visual documentation.
+      </p>
+      <nav>
+        <a href="#current">Current Note</a>
+        <a href="#archive">Archive</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <span class="section-label" id="current">Featured Note</span>
+      <article class="featured-note">
+        <div class="meta">December 2026 &middot; Initial Entry</div>
+        <h2>Establishing the Research Log</h2>
+        <p>
+          This space serves as an archival record of working notes, methodology reviews, and visual observations. Each entry documents a specific question, experimental setup, or literature synthesis.
+        </p>
+        <p>
+          Replace this placeholder text whenever you are ready to publish your first full note and attach figures from your repository's image folder.
+        </p>
+      </article>
+
+      <span class="section-label" id="archive">Index of Notes</span>
+      <ul class="archive-list">
+        <li class="archive-item">
+          <div>
+            <h3>Note 01 — Preliminary Framework &amp; Scope</h3>
+            <p class="meta">Summary of core questions and reference materials.</p>
+          </div>
+          <span class="archive-date">Dec 2026</span>
+        </li>
+      </ul>
+    </main>
+
+    <footer id="about">
+      <span>&copy; 2026 Varadharajan M</span>
+      <span>Research Archive</span>
+    </footer>
+  </div>
+</body>
+</html>
