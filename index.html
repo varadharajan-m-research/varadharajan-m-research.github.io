@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Varadharajan M — Research Notes</title>
+  <title>Deep-Space Computing Architectures — Varadharajan Mayil Murugan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-paper: #f7f4ed;
       --bg-card: #f1ede3;
+      --bg-panel: #faf8f3;
       --ink-primary: #1b2621;
-      --ink-muted: #525c57;
+      --ink-muted: #4f5954;
       --accent-green: #1e3a2f;
       --accent-gold: #8c734b;
       --border-subtle: #dcd5c5;
@@ -24,53 +25,74 @@
       background-color: var(--bg-paper);
       color: var(--ink-primary);
       font-family: 'Source Serif 4', Georgia, serif;
-      line-height: 1.75;
+      line-height: 1.78;
       font-size: 17px;
       padding: 0 24px;
     }
 
     .container {
-      max-width: 760px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 64px 0 96px;
+      padding: 60px 0 96px;
     }
 
     header {
       border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 32px;
+      padding-bottom: 34px;
       margin-bottom: 48px;
     }
 
     .monogram {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 13px;
-      letter-spacing: 0.22em;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-gold);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: block;
     }
 
-    h1, h2, h3 {
+    h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 42px;
       font-weight: 600;
       color: var(--accent-green);
-      line-height: 1.25;
+      line-height: 1.18;
+      margin-bottom: 12px;
     }
 
-    h1 { font-size: 40px; margin-bottom: 10px; }
-
-    .subtitle {
+    .lead-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-style: italic;
       color: var(--ink-muted);
-      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 24px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .meta-grid strong {
+      color: var(--ink-primary);
     }
 
     nav {
-      margin-top: 24px;
       display: flex;
-      gap: 24px;
-      font-size: 13px;
-      letter-spacing: 0.1em;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
@@ -86,60 +108,136 @@
       border-bottom-color: var(--accent-gold);
     }
 
-    .section-label {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 13px;
-      letter-spacing: 0.2em;
+    .part-banner {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent-gold);
-      margin-bottom: 20px;
+      border-top: 2px solid var(--accent-green);
+      padding-top: 14px;
+      margin-top: 56px;
+      margin-bottom: 24px;
       display: block;
     }
 
-    article.featured-note {
+    section.card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       padding: 36px;
-      margin-bottom: 56px;
+      margin-bottom: 32px;
     }
 
-    .meta {
-      font-size: 14px;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
+    h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 29px;
+      font-weight: 600;
+      color: var(--accent-green);
+      margin-bottom: 14px;
+      line-height: 1.25;
     }
 
-    article.featured-note h2 {
-      font-size: 28px;
-      margin-bottom: 16px;
+    h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--accent-green);
+      margin-top: 24px;
+      margin-bottom: 10px;
     }
 
-    article.featured-note p {
-      margin-bottom: 16px;
+    p {
+      margin-bottom: 14px;
     }
 
-    .archive-list {
-      list-style: none;
+    ul.clean-list {
+      margin: 12px 0 18px 22px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 6px;
+    }
+
+    .eq-box {
+      background-color: var(--bg-panel);
+      border-left: 3px solid var(--accent-gold);
       border-top: 1px solid var(--border-subtle);
-    }
-
-    .archive-item {
-      padding: 20px 0;
+      border-right: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 20px;
+      padding: 12px 18px;
+      margin: 14px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      overflow-x: auto;
     }
 
-    .archive-item h3 { font-size: 21px; }
-    .archive-date { font-size: 14px; color: var(--ink-muted); white-space: nowrap; }
+    .eq-result {
+      font-weight: 500;
+      color: var(--accent-green);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 20px;
+      font-size: 15px;
+      background: var(--bg-panel);
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    table.data-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--bg-card);
+      color: var(--accent-green);
+    }
+
+    .disclaimer-box {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 20px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-top: 16px;
+    }
+
+    figure.photo-slot {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+      margin: 22px 0;
+    }
+
+    figure.photo-slot img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    figcaption {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 10px;
+    }
 
     footer {
       margin-top: 64px;
       padding-top: 24px;
       border-top: 1px solid var(--border-subtle);
-      font-size: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
       color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
@@ -147,57 +245,524 @@
       gap: 12px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       h1 { font-size: 32px; }
-      article.featured-note { padding: 24px; }
-      .archive-item { flex-direction: column; gap: 4px; }
+      section.card { padding: 22px; }
+      table.data-table { font-size: 13.5px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <span class="monogram">Research Monograph &amp; Working Notes</span>
-      <h1>Varadharajan M</h1>
-      <p class="subtitle">
-        Notes on ongoing inquiry, experimental observations, and visual documentation.
+      <span class="monogram">Independent Conceptual Research Monograph &middot; 2026</span>
+      <h1>Deep-Space Computing Architectures</h1>
+      <p class="lead-subtitle">
+        An Independent Conceptual Research Study on High-Flux Photovoltaic Systems, Radiative Thermal Management, Electromagnetic Induction, and Distributed AI Infrastructure
       </p>
+
+      <div class="meta-grid">
+        <div><strong>Researcher:</strong> Varadharajan Mayil Murugan</div>
+        <div><strong>Publication Type:</strong> Independent Research</div>
+        <div><strong>Research Area:</strong> Deep-Space Computing Architectures</div>
+        <div><strong>Research Note:</strong> IIT Research Internship &mdash; <em>In Situ</em> Alloy Additive Manufacturing (Aerospace &amp; Space)</div>
+        <div><strong>Status:</strong> Conceptual Engineering Research (2026)</div>
+      </div>
+
       <nav>
-        <a href="#current">Current Note</a>
-        <a href="#archive">Archive</a>
-        <a href="#about">About</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#part-1">Part I: Architecture &amp; Energy</a>
+        <a href="#part-2">Part II: Engineering Evaluation</a>
+        <a href="#visuals">Pictures &amp; Figures</a>
       </nav>
     </header>
 
     <main>
-      <span class="section-label" id="current">Featured Note</span>
-      <article class="featured-note">
-        <div class="meta">December 2026 &middot; Initial Entry</div>
-        <h2>Establishing the Research Log</h2>
+      <!-- ABSTRACT -->
+      <section class="card" id="abstract">
+        <h2>Abstract</h2>
         <p>
-          This space serves as an archival record of working notes, methodology reviews, and visual observations. Each entry documents a specific question, experimental setup, or literature synthesis.
+          The rapid growth of artificial intelligence has created an unprecedented demand for computational power, electricity, cooling infrastructure, and water resources. Traditional terrestrial data centers face increasing limitations due to power-grid constraints, cooling requirements, land availability, and environmental impact.
         </p>
         <p>
-          Replace this placeholder text whenever you are ready to publish your first full note and attach figures from your repository's image folder.
+          This research investigates an alternative approach: deploying large-scale artificial intelligence computing infrastructure in heliocentric orbit around the Sun. The proposed architecture consists of 11,000 interconnected spacecraft distributed across four orbital shells between 0.7 and 1.0 astronomical units (AU).
         </p>
-      </article>
+        <p>
+          The system combines high-flux gallium arsenide (GaAs) photovoltaic arrays, passive radiative cooling, radiation-tolerant computing hardware, distributed storage infrastructure, and 1550 nm free-space optical communication. The proposed constellation targets approximately 4.013 GW of continuous net electrical power and an annual energy-generation capacity of approximately 35.15 TWh.
+        </p>
+        <p>
+          The research evaluates photovoltaic performance under elevated solar irradiance, spacecraft thermal equilibrium, electromagnetic induction limitations, waste-heat recovery, optical communication stability, computing hardware scalability, radiation protection, launch economics, and geopolitical implications. Alternative engineering approaches are examined to identify potential limitations and establish a preferred conceptual architecture. The central objective is to investigate whether deep-space infrastructure could eventually provide an alternative platform for energy-intensive artificial intelligence computation.
+        </p>
+        <p>
+          <strong>Research Context (IIT Internship):</strong> Alongside this conceptual deep-space computing study, the author is conducting research internship work with an IIT research team on a manuscript examining additive manufacturing using <em>in situ</em> alloys for aerospace and space applications (non-disclosed details omitted pending publication).
+        </p>
+        <p>
+          <strong>Keywords:</strong> Deep-space computing, heliocentric infrastructure, artificial intelligence, GaAs photovoltaics, radiative cooling, electromagnetic induction, free-space optical communication, spacecraft engineering, distributed computing, <em>in situ</em> alloy additive manufacturing.
+        </p>
+        <div class="disclaimer-box">
+          <strong>Research Disclaimer:</strong> The architecture, numerical models, calculations, and projected performance figures described in this publication are conceptual design estimates. They are not demonstrated operational performance or independently validated experimental results. Specific unpublished details from ongoing IIT research internship work are intentionally omitted.
+        </div>
+      </section>
 
-      <span class="section-label" id="archive">Index of Notes</span>
-      <ul class="archive-list">
-        <li class="archive-item">
-          <div>
-            <h3>Note 01 — Preliminary Framework &amp; Scope</h3>
-            <p class="meta">Summary of core questions and reference materials.</p>
-          </div>
-          <span class="archive-date">Dec 2026</span>
-        </li>
-      </ul>
+      <!-- PART I -->
+      <span class="part-banner" id="part-1">Part I — Architectural Design and Energy Systems</span>
+
+      <section class="card">
+        <h2>1. Introduction: Why Move AI Computing into Space?</h2>
+        <p>
+          Artificial intelligence systems require increasingly powerful computational infrastructure. Training large language models, processing scientific datasets, and operating advanced inference systems demand enormous amounts of electricity.
+        </p>
+        <p>On Earth, hyperscale data centers encounter several interconnected challenges:</p>
+        <ul class="clean-list">
+          <li>Increasing electricity demand and grid limitations.</li>
+          <li>Significant cooling requirements.</li>
+          <li>High freshwater consumption in some cooling systems.</li>
+          <li>Land and infrastructure constraints.</li>
+          <li>Dependence on terrestrial power and communication networks.</li>
+        </ul>
+        <p>
+          The proposed research investigates whether these limitations could be reduced by moving AI computing infrastructure into heliocentric orbit. Space offers two potentially valuable environmental characteristics. First, solar energy is continuously available when spacecraft are positioned appropriately, without ordinary day-night cycles or atmospheric attenuation. Second, radiators can reject waste heat through thermal radiation toward cold space, avoiding conventional evaporative cooling systems. The proposed architecture therefore combines continuous solar-energy collection with passive thermal management to support large-scale AI computing.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>2. Proposed Architecture: A Multi-Shell Heliocentric Computing Constellation</h2>
+        <p>
+          The research proposes a constellation of 11,000 spacecraft distributed across four orbital shells. Each shell performs a specific computational or communication function.
+        </p>
+
+        <h3>2.1 Proposed orbital architecture and node allocation</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Orbital Shell</th>
+              <th>Distance from Sun</th>
+              <th>Spacecraft</th>
+              <th>Primary Function</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Shell 1</td>
+              <td>0.7 AU</td>
+              <td>8,000</td>
+              <td>AI computing and model training</td>
+            </tr>
+            <tr>
+              <td>Shell 2</td>
+              <td>0.8 AU</td>
+              <td>1,000</td>
+              <td>Distributed storage</td>
+            </tr>
+            <tr>
+              <td>Shell 3</td>
+              <td>0.9 AU</td>
+              <td>1,000</td>
+              <td>Optical routing and relay</td>
+            </tr>
+            <tr>
+              <td>Shell 4</td>
+              <td>1.0 AU</td>
+              <td>1,000</td>
+              <td>Earth communication gateway</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td>—</td>
+              <td><strong>11,000</strong></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          The 0.7 AU shell serves as the primary computing core, containing the majority of the AI accelerators. The 0.8 AU shell provides distributed memory and database synchronization. The 0.9 AU shell manages optical communication and packet buffering, while the 1.0 AU shell acts as the gateway between the orbital infrastructure and Earth-based ground stations.
+        </p>
+        <p>
+          The proposed network uses 1550 nm free-space optical communication to transfer trained model weights, inference outputs, and other computational data between shells.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>3. Energy Generation and Solar Photovoltaic Performance</h2>
+        <p>
+          One of the most important aspects of the proposed architecture is its energy-generation system. The design uses triple-junction GaAs/Ge photovoltaic arrays. Each spacecraft in the primary computing shell carries a solar array measuring 25 m × 25 m, providing a total collection area of 625 m².
+        </p>
+
+        <h3>3.1 Solar irradiance at 0.7 AU</h3>
+        <p>Solar irradiance increases as orbital distance from the Sun decreases. The presentation uses the inverse-square relationship:</p>
+        <div class="eq-box">
+          S(r) = 1361 / r²<br>
+          S(0.7) = 1361 / (0.7²)<br>
+          <span class="eq-result">S(0.7) = 2777.55 W/m²</span>
+        </div>
+        <p>This represents approximately twice the solar irradiance experienced at Earth's orbital distance.</p>
+
+        <h3>3.2 Photovoltaic efficiency under elevated temperatures</h3>
+        <p>
+          Higher solar irradiance also increases thermal loading on photovoltaic panels. The proposed design uses a temperature coefficient of approximately -0.21% per °C relative to a 28.5% standard-test-condition efficiency. The estimated equilibrium temperature is approximately 404.2 K, or 131.05 °C. Using the presentation's temperature-derating calculation:
+        </p>
+        <div class="eq-box">
+          η(131 °C) = 28.5% × (1 - 0.1147)<br>
+          <span class="eq-result">η ≈ 25.23%</span>
+        </div>
+        <p>Despite the reduction in conversion efficiency, the increased solar irradiance provides a higher overall electrical output.</p>
+
+        <h3>3.3 Electrical output per spacecraft</h3>
+        <div class="eq-box">
+          P = A × S × η<br>
+          P = 625 × 2777.6 × 0.2523<br>
+          P_gross ≈ 437.99 kW<br>
+          After subtracting ~33 kW auxiliary consumption: P_net = 437.99 - 33<br>
+          <span class="eq-result">P_net ≈ 404.99 kW</span>
+        </div>
+        <p>This calculation forms the basis of the primary computing shell's proposed power budget.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Total Constellation Power and Energy Calculations</h2>
+        <p>
+          The four orbital shells have different solar irradiance levels because of their different distances from the Sun. The presentation estimates the following electrical outputs:
+        </p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Shell</th>
+              <th>Distance</th>
+              <th>Nodes</th>
+              <th>Net Power per Node</th>
+              <th>Total Net Power</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Compute core</td>
+              <td>0.7 AU</td>
+              <td>8,000</td>
+              <td>404.99 kW</td>
+              <td>3,239.92 MW</td>
+            </tr>
+            <tr>
+              <td>Storage hub</td>
+              <td>0.8 AU</td>
+              <td>1,000</td>
+              <td>313.90 kW</td>
+              <td>313.90 MW</td>
+            </tr>
+            <tr>
+              <td>Transit relay</td>
+              <td>0.9 AU</td>
+              <td>1,000</td>
+              <td>252.12 kW</td>
+              <td>252.12 MW</td>
+            </tr>
+            <tr>
+              <td>Earth gateway</td>
+              <td>1.0 AU</td>
+              <td>1,000</td>
+              <td>206.62 kW</td>
+              <td>206.62 MW</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="eq-box">
+          P_total = 3239.92 + 313.90 + 252.12 + 206.62<br>
+          <span class="eq-result">P_total = 4012.56 MW (~4.013 GW continuous net electrical power)</span><br><br>
+          Annual energy (assuming uninterrupted operation, 8,760 hours/year):<br>
+          E = P × t = 4.01256 × 8760<br>
+          <span class="eq-result">E = 35.15 TWh/year</span>
+        </div>
+
+        <p>
+          The presentation also calculates an orbital period of approximately 213.9 days for the 0.7 AU shell using Kepler's third law.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>5. Spacecraft Bus Design and Thermal Management</h2>
+        <p>
+          Generating electricity is only one part of the engineering challenge. A large AI computing system also produces enormous amounts of waste heat. The proposed spacecraft design therefore integrates solar generation, power distribution, thermal transport, radiators, optical communication, and propulsion into a single spacecraft bus.
+        </p>
+
+        <h3>5.1 Solar power and electrical distribution</h3>
+        <p>
+          Each spacecraft uses a 625 m² triple-junction GaAs/Ge solar array. The electrical system operates on a high-voltage DC bus ranging from 437 V to 800 V. According to the presentation, higher-voltage distribution reduces current and can substantially reduce resistive losses and electrical harness mass. The primary computing spacecraft produces approximately 437.99 kW gross and retains approximately 404.99 kW after auxiliary consumption.
+        </p>
+
+        <h3>5.2 Passive radiative cooling</h3>
+        <p>
+          The proposed thermal architecture uses closed-loop liquid-to-pipe cold plates to transfer heat from AI server trays to large radiators. The presentation proposes carbon-nanotube radiators with:
+        </p>
+        <ul class="clean-list">
+          <li>Emissivity of approximately 0.92.</li>
+          <li>Operating temperature of approximately 340 K.</li>
+          <li>A total radiator area of approximately 290 m².</li>
+          <li>Dual-sided radiative heat rejection.</li>
+        </ul>
+        <p>The Stefan–Boltzmann relationship is used to estimate radiator area:</p>
+        <div class="eq-box">
+          A_rad = Q / (2 × ε × σ × T⁴)<br>
+          Where Q = waste-heat load, ε = radiator emissivity, σ = Stefan–Boltzmann constant (5.67 × 10⁻⁸ W/(m²·K⁴)), and T = radiator temperature.<br>
+          A_rad = 405,000 / [2 × 0.92 × (5.67 × 10⁻⁸) × (340⁴)]<br>
+          <span class="eq-result">A_rad ≈ 290 m²</span>
+        </div>
+        <p>
+          The key advantage of this arrangement is the absence of conventional water-based cooling systems. However, the actual thermal design would also need to account for radiator view factors, solar and planetary heating, insulation, fluid-loop performance, and the effects of spacecraft orientation.
+        </p>
+
+        <h3>5.3 Spacecraft mass budget</h3>
+        <p>The presentation proposes a dry mass of approximately 2,500 kg per spacecraft.</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Estimated Mass</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AI server trays (31)</td>
+              <td>930 kg</td>
+            </tr>
+            <tr>
+              <td>GaAs solar array</td>
+              <td>380 kg</td>
+            </tr>
+            <tr>
+              <td>CNT radiators and thermal loops</td>
+              <td>440 kg</td>
+            </tr>
+            <tr>
+              <td>Four FSO laser terminals</td>
+              <td>180 kg</td>
+            </tr>
+            <tr>
+              <td>Structure, shielding and ion thrusters</td>
+              <td>570 kg</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>2,500 kg</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          For 11,000 spacecraft, the resulting total mass is approximately 27,500 metric tons. This mass estimate represents a major challenge for launch capacity, orbital deployment, assembly, and long-term maintenance.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>6. Optical Communication: The 1550 nm FSO Network</h2>
+        <p>
+          A distributed computing system requires a reliable communication network capable of transferring large volumes of data. The proposed architecture uses 1550 nm free-space optical communication between spacecraft. Unlike conventional radio-frequency communication, optical links offer the potential for high data rates and narrow beams.
+        </p>
+
+        <h3>6.1 Multi-hop communication architecture</h3>
+        <p>The proposed data-transfer sequence is:</p>
+        <ul class="clean-list">
+          <li>AI model training occurs in the 0.7 AU computing shell.</li>
+          <li>Trained model weights and computational data are transferred to the 0.8 AU storage shell.</li>
+          <li>The 0.9 AU transit relay manages optical routing and packet buffering.</li>
+          <li>The 1.0 AU gateway communicates with Earth-based ground stations.</li>
+        </ul>
+        <p>This arrangement separates computing, storage, routing, and Earth communication functions.</p>
+
+        <h3>6.2 Optical link requirements</h3>
+        <p>The presentation proposes the following optical communication parameters:</p>
+        <ul class="clean-list">
+          <li>Transmitter power: 50 W.</li>
+          <li>Transmitter power level: +47 dBm.</li>
+          <li>Optical aperture: 0.5 m.</li>
+          <li>Wavelength: 1550 nm.</li>
+          <li>Inter-shell separation: approximately 0.1 AU.</li>
+          <li>Beam divergence: approximately 10 microradians (μrad).</li>
+        </ul>
+        <p>Maintaining precise pointing accuracy is essential because optical communication requires the transmitter and receiver to remain accurately aligned.</p>
+
+        <h3>6.3 Earth-based ground stations</h3>
+        <p>The proposed gateway network includes geographically separated ground receivers in:</p>
+        <ul class="clean-list">
+          <li>Ladakh, at an estimated altitude of 4,500 m.</li>
+          <li>Rajasthan.</li>
+        </ul>
+        <p>
+          These locations are proposed as potential sites for optical ground infrastructure. The objective is to reduce atmospheric interference and improve communication availability through geographical diversity. The presentation targets greater than 99.9% link availability. Achieving this would require additional analysis of weather, atmospheric turbulence, cloud coverage, station redundancy, and optical acquisition systems.
+        </p>
+      </section>
+
+      <!-- PART II -->
+      <span class="part-banner" id="part-2">Part II — Engineering Challenges and Technical Evaluation</span>
+
+      <section class="card">
+        <h2>7. High-Flux Solar Radiation and Photovoltaic Thermal Limits</h2>
+        <p>
+          One of the major engineering questions addressed in this research is how much solar radiation photovoltaic systems can tolerate before thermal effects significantly reduce their performance. The proposed design selects 0.7 AU as the primary computing orbit.
+        </p>
+
+        <h3>7.1 Solar concentration limits</h3>
+        <p>
+          The presentation references the solar disk angular radius of approximately 0.267° and discusses the theoretical concentration limit:
+        </p>
+        <div class="eq-box">
+          C_max = 1 / [sin²(θ_s)]<br>
+          <span class="eq-result">Estimated maximum concentration ≈ 46,200×</span>
+        </div>
+        <p>
+          This represents a theoretical optical concentration limit rather than the operating concentration of the proposed photovoltaic array. The design relies on naturally increased solar irradiance at 0.7 AU rather than requiring extreme optical concentration.
+        </p>
+
+        <h3>7.2 Thermal equilibrium</h3>
+        <p>The presentation applies a Stefan–Boltzmann thermal equilibrium model using:</p>
+        <ul class="clean-list">
+          <li>Solar absorptivity: 0.88.</li>
+          <li>Photovoltaic efficiency: 0.25.</li>
+          <li>Front emissivity: 0.85.</li>
+          <li>Rear emissivity: 0.90.</li>
+        </ul>
+        <p>
+          The estimated equilibrium temperature is approximately 404.2 K. The research identifies elevated temperatures as an important limitation because semiconductor performance and material reliability can deteriorate as operating temperatures increase.
+        </p>
+
+        <h3>7.3 Why the 0.7 AU orbit was selected</h3>
+        <p>
+          The presentation argues that moving significantly closer to the Sun would increase thermal stress and photovoltaic voltage losses. It identifies solar flux and operating temperature as important constraints when selecting the orbital distance. The proposed 0.7 AU shell is therefore treated as a compromise between higher solar-energy availability and manageable thermal loading.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>8. Electromagnetic Induction: Why the 0.2 AU Concept Was Abandoned</h2>
+        <p>
+          An alternative power-generation concept considered in the presentation involved electromagnetic induction during close solar approaches. The study examined tungsten-copper (W-Cu) coils operating around 0.2 AU. The concept was evaluated against electrical resistance, thermal stress, magnetic interactions, and plasma-related limitations.
+        </p>
+
+        <h3>8.1 Electrical resistance and thermal degradation</h3>
+        <p>At 0.2 AU, the presentation estimates solar irradiance at approximately:</p>
+        <div class="eq-box">
+          S(0.2) = 1361 / (0.2²)<br>
+          <span class="eq-result">S(0.2) = 34,025 W/m²</span>
+        </div>
+        <p>Such a high solar flux would create significant thermal-management challenges. The presentation identifies increasing electrical resistivity as a major concern. The relationship used is:</p>
+        <div class="eq-box">
+          ρ(T) = ρ_0 × [1 + α × (T - T_0)]
+        </div>
+        <p>As temperature increases, electrical resistance also increases, potentially reducing the effectiveness of the induction-based power-generation concept.</p>
+
+        <h3>8.2 Thermal fatigue and electromagnetic forces</h3>
+        <p>
+          The research also identifies thermal expansion and electromagnetic loading as potential sources of structural fatigue. Repeated temperature changes can affect material strength and long-term structural reliability. The presentation therefore considers the combined effects of thermal and electromagnetic stresses.
+        </p>
+
+        <h3>8.3 Plasma-related limitations</h3>
+        <p>
+          Another challenge identified is the interaction between the spacecraft and the surrounding plasma environment. The presentation concludes that maintaining the required electrical current would introduce additional hardware and reliability challenges.
+        </p>
+
+        <h3>8.4 Final engineering decision</h3>
+        <p>
+          The induction-based approach was removed from the baseline architecture. The presentation instead selects solid-state photovoltaic generation at 0.7 AU as the primary energy source. The induction concept is retained as an exploratory idea for future research involving specialized spacecraft and alternative power systems. This decision reflects the broader engineering principle that a theoretically interesting energy-generation method must also demonstrate acceptable structural reliability and operational feasibility.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>9. Closed Brayton Cycle: Waste-Heat Recovery Versus Optical Stability</h2>
+        <p>
+          Another alternative considered in the research was the recovery of server waste heat through a Closed Brayton Cycle (CBC). The concept uses liquid sodium to transport heat from the computing system to a secondary thermal conversion system.
+        </p>
+
+        <h3>9.1 Proposed thermodynamic system</h3>
+        <p>The presentation describes a system in which:</p>
+        <ul class="clean-list">
+          <li>Liquid sodium absorbs approximately 405 kW of server waste heat.</li>
+          <li>A secondary concentrator mirror increases the temperature to approximately 1,050 K.</li>
+          <li>A helium-xenon working fluid operates a closed Brayton cycle.</li>
+          <li>The proposed conversion efficiency is approximately 28%.</li>
+          <li>The projected additional electrical output is approximately 113 kW.</li>
+        </ul>
+        <p>The concept aims to recover a portion of the thermal energy that would otherwise be rejected through radiators.</p>
+
+        <h3>9.2 Optical pointing stability</h3>
+        <p>
+          The major concern identified is the interaction between rotating machinery and precision optical communication. The proposed 1550 nm optical links require extremely accurate pointing. The presentation identifies the following requirements:
+        </p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Proposed / Measured Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Beam divergence</td>
+              <td>10 μrad</td>
+            </tr>
+            <tr>
+              <td>Required pointing stability</td>
+              <td>Below 1 μrad</td>
+            </tr>
+            <tr>
+              <td>Passive spacecraft bus stability</td>
+              <td>Below 0.5 μrad</td>
+            </tr>
+            <tr>
+              <td>Estimated turbine-induced jitter</td>
+              <td>8.5–15 μrad</td>
+            </tr>
+            <tr>
+              <td>Turbine operating speed</td>
+              <td>45,000 RPM</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>According to the presentation, turbine vibration could significantly degrade optical communication reliability.</p>
+
+        <h3>9.3 Architectural decision</h3>
+        <p>
+          The proposed architecture removes rotating turbomachinery from the primary optical computing spacecraft. Passive thermal management is retained as the baseline approach. The Brayton-cycle system is instead considered as a separate research direction for deep-space power and thermal studies where ultra-narrow optical pointing is not constrained in the same way.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>10. Parallel Research Context: In Situ Alloy Additive Manufacturing</h2>
+        <p>
+          In parallel with this deep-space computing study, the author is contributing as a research intern with an IIT research team on a paper focused on <strong>additive manufacturing using <em>in situ</em> alloys for aerospace and space applications</strong>.
+        </p>
+        <p>
+          Because that manuscript is ongoing and subject to research confidentiality, specific experimental parameters, alloy compositions, and unpublished results are withheld here. Conceptually, <em>in situ</em> alloying in additive manufacturing—forming tailored alloy chemistries directly during layer-by-layer fabrication—is relevant to aerospace and orbital hardware where custom thermal, mechanical, or mass-efficiency trade-offs matter. Future updates will be shared only after formal publication and team clearance.
+        </p>
+      </section>
+
+      <!-- VISUALS / UPLOADED PICTURES SECTION -->
+      <span class="part-banner" id="visuals">Research Pictures &amp; Visual Figures</span>
+      <section class="card">
+        <h2>Uploaded Figures, Diagrams &amp; Plots</h2>
+        <p>
+          Upload your own images to your GitHub repository (for example, <code>figure-1.png</code> and <code>figure-2.png</code>) and replace the <code>src</code> filenames below when ready.
+        </p>
+
+        <!-- FIGURE 1 -->
+        <figure class="photo-slot">
+          <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRSFSQxrrl9SSXXGmClu4a3dY--T1__KI97OpBKay5eUiPL1rTQQPeEu47YFD0MezbxKiJjGiCulhCSXyw" alt="Cutaway diagram of an orbiting spacecraft showing solar panels, communication antenna, onboard computer, batteries, and structural housing" />
+          <figcaption>Figure 1 — Spacecraft bus, solar array, and payload architecture reference (replace with your custom constellation diagram or <code>figure-1.png</code>).</figcaption>
+        </figure>
+
+        <!-- FIGURE 2 -->
+        <figure class="photo-slot">
+          <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRJorXVE29MW1ArmzsMQ6ygyza76-dtFNXJ3e5A5Tb54QX0GdHj8gCKnEWxsI99J3wqq8V0leI0X7s8Kck" alt="Close-up of a 3D-printed metal heat exchanger with complex internal cooling channels" />
+          <figcaption>Figure 2 — Additive-manufactured metallic thermal structure with internal channels (replace with your thermal/AM figure or <code>figure-2.png</code>).</figcaption>
+        </figure>
+      </section>
     </main>
 
-    <footer id="about">
-      <span>&copy; 2026 Varadharajan M</span>
-      <span>Research Archive</span>
+    <footer>
+      <span>&copy; 2026 Varadharajan Mayil Murugan &middot; Independent Conceptual Research</span>
+      <span>varadharajan-m-research.github.io</span>
     </footer>
   </div>
 </body>
 </html>
+
